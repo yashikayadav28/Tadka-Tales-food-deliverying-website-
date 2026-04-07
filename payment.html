@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Tadka Tales</title>
+
+<link rel="stylesheet" href="payment.css">
+
+</head>
+
+<body>
+
+<div class="payment-container">
+
+<h1>💳 Secure Payment</h1>
+<p>Select your preferred payment method</p>
+<div class="payment-summary">
+  <h3>Order Summary</h3>
+  <ul id="payment-cart-items"></ul>
+  <p><strong>Offer:</strong> <span id="payment-offer">None</span></p>
+  <p><strong>Discount:</strong> <span id="payment-discount">₹0</span></p>
+  <p><strong>Final Total:</strong> <span id="payment-total">₹0</span></p>
+</div>
+
+<div class="order-summary">
+  <h3>🧾 Order Summary</h3>
+  <ul id="summary-items"></ul>
+  <p id="summary-total"><strong>Total: ₹0</strong></p>
+</div>
+
+<!-- PAYMENT OPTIONS -->
+<div class="payment-options">
+
+<button onclick="selectMethod('card')">Card</button>
+<button onclick="selectMethod('upi')">UPI</button>
+<button onclick="selectMethod('cod')">Cash on Delivery</button>
+
+</div>
+
+<!-- CARD FORM -->
+<div id="card-form" class="payment-form">
+
+<h3>Card Details</h3>
+
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="Card Holder Name">
+
+<div class="row">
+<input type="text" placeholder="MM/YY">
+<input type="text" placeholder="CVV">
+</div>
+
+</div>
+
+<!-- UPI FORM -->
+<div id="upi-form" class="payment-form">
+
+<h3>UPI Payment</h3>
+
+<input type="text" placeholder="Enter UPI ID (example@upi)">
+
+</div>
+
+<div id="cod-form" class="payment-form">
+
+<h3>Cash on Delivery</h3>
+
+<p>Pay with cash when your order is delivered.</p>
+<p>No advance payment required.</p>
+
+
+</div>
+
+<button class="pay-btn" onclick="payNow()">Pay Now</button>
+
+<p class="secure-text"> 100% Secure Payment • Tadka Tales</p>
+
+</div>
+
+<div id="success-popup" class="success-popup">
+  <div class="success-box">
+
+    <div class="success-icon">✅</div>
+    <h2>Order Placed Successfully!</h2>
+    <p class="success-msg">Thank you for ordering from <strong>Tadka Tales</strong> 🍽️</p>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <ul id="order-items-list"></ul>
+
+      <p><strong>Total Bill:</strong> <span id="final-total">₹0</span></p>
+      <p><strong>Order ID:</strong> <span id="final-order-id">#TT0000</span></p>
+      <p><strong>Estimated Delivery:</strong> 25-30 mins</p>
+    </div>
+
+    <div class="success-buttons">
+      <button onclick="goHomePage()" class="home-btn">Go Home</button>
+      <button onclick="orderAgain()" class="again-btn">Order Again</button>
+    </div>
+
+  </div>
+</div>
+<script src="payment.js"></script>
+
+</body>
+</html>

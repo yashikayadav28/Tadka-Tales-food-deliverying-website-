@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tadka Tales</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+
+<div class="logo-container">
+<img src="logo.jpeg" alt="Tadka Tales Logo" class="nav-logo">
+<h2 class="logo">Tadka Tales</h2>
+</div>
+
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#offers">Offers</a></li>
+</ul>
+
+<button class="cart-btn" onclick="toggleCart()">
+Cart 🛒 <span id="cart-count">0</span>
+</button>
+
+</nav>
+</header>
+
+<div id="cart-box" class="cart-box">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+
+  <p id="offer-applied-text">Offer: None</p>
+  <p id="discount-price">Discount: ₹0</p>
+  <p id="total-price">Total: ₹0</p>
+
+  <button onclick="goToPayment()" class="checkout-btn">
+    Proceed to Payment
+  </button>
+</div>
+
+
+<section class="hero-home" id="home">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <img src="logo.jpeg" alt="Tadka Tales Logo" class="hero-logo">
+
+    <p class="hero-mini-title">TASTY • FRESH • FAST</p>
+
+    <h1>Delicious Food,<br>Delivered With Love</h1>
+
+    <p class="tagline">
+      Experience the perfect blend of flavor, freshness, and comfort food — all in one place.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#menu">
+        <button class="order-btn">Explore Menu</button>
+      </a>
+
+      <button class="secondary-btn" onclick="toggleCart()">View Cart</button>
+    </div>
+
+    <div class="hero-features">
+      <div class="feature-box">🍕 Freshly Made</div>
+      <div class="feature-box">🚚 Fast Delivery</div>
+      <div class="feature-box">🧼 Hygienic Kitchen</div>
+    </div>
+
+  </div>
+
+  <a href="#menu" class="scroll-down">⬇ Scroll</a>
+
+</section>
+<!-- OFFERS SECTION -->
+<section class="offers-section" id="offers">
+  <h2>🔥 Special Offers</h2>
+  <p class="offer-subtitle">Claim your best deal before checkout</p>
+
+  <div class="offers-container">
+
+    <div class="offer-card">
+      <span class="offer-badge">SAVE ₹50</span>
+      <h3>Flat ₹50 OFF</h3>
+      <p>On orders above ₹299</p>
+      <button onclick="claimOffer('flat50', 50, 299)">Claim Offer</button>
+    </div>
+
+    <div class="offer-card">
+      <span class="offer-badge">10% OFF</span>
+      <h3>10% OFF</h3>
+      <p>On orders above ₹499</p>
+      <button onclick="claimOffer('tenpercent', 10, 499)">Claim Offer</button>
+    </div>
+
+    <div class="offer-card">
+      <span class="offer-badge">SAVE ₹100</span>
+      <h3>Flat ₹100 OFF</h3>
+      <p>On orders above ₹799</p>
+      <button onclick="claimOffer('flat100', 100, 799)">Claim Offer</button>
+    </div>
+
+  </div>
+
+  <div id="offer-message" class="offer-message"></div>
+</section>
+<section class="menu" id="menu">
+</section>
+
+
+
+
+<div class="menu-categories">
+<h2>OUR MENU</h2>
+<p class="menu-subtitle">Freshly prepared dishes made with love ❤️</p>
+
+<button onclick="filterFood('all')">All</button>
+<button onclick="filterFood('chinese')">Chinese</button>
+<button onclick="filterFood('Sandwich')">Sandwiches</button>
+<button onclick="filterFood('momos')">Momos</button>
+<button onclick="filterFood('pizzas')">Pizzas</button>
+<button onclick="filterFood('Burger')">Burger</button>
+<button onclick="filterFood('Pasta')">Pasta</button>
+<button onclick="filterFood('Fries')">Fries</button>
+<button onclick="filterFood('Desserts')">Desserts</button>
+</div>
+
+<div class="food-container">
+
+<div class="food-card pizzas ">
+<img src="cheese corn.webp">
+<h3>Cheese corn Pizza</h3>
+<p>₹110</p>
+<button onclick="openPopup('Cheese corn Pizza','₹110','cheese corn.webp',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card pizzas ">
+<span class="food-tag">Bestseller</span>
+<img src="margherita.jpg">
+<h3>Margherita Pizza</h3>
+<p>₹99</p>
+<button onclick="openPopup('Margherita Pizza','₹99','margherita.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card pizzas ">
+<img src="paneer tikka.jpeg">
+<h3>Paneer Tikka Pizza</h3>
+<p>₹299</p>
+<button onclick="openPopup('Paneer Tikka Pizza','₹299','paneer tikka.jpeg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Burger">
+<img src="BURGERRRRR.jpeg">
+<h3>Veg Burger</h3>
+<p>₹199</p>
+<button onclick="openPopup('Veg Burger','₹199','BURGERRRRR.jpeg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Burger">
+<img src="aloo-tikki-burger.jpg">
+<h3>Aloo tikki Burger </h3>
+<p>₹99</p>
+<button onclick="openPopup('Aloo tikki Burger','₹99','aloo-tikki-burger.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Burger">
+<img src="loaded-mexican-burgers.jpg">
+<h3>Loaded Maxican Burger </h3>
+<p>₹249</p>
+<button onclick="openPopup('Loaded Maxican Burger','₹249','loaded-mexican-burgers.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Pasta">
+<img src="WHITE.jpeg">
+<h3>White Sauce Pasta</h3>
+<p>₹249</p>
+<button onclick="openPopup('White Sauce Pasta','₹249','WHITE.jpeg', this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Pasta">
+<img src="red sauce.jpeg">
+<h3>Red Sauce Pasta</h3>
+<p>₹219</p>
+<button onclick="openPopup('Red Sauce Pasta','₹219','red sauce.jpeg', this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Pasta">
+<img src="pink sauce.jpg">
+<h3>Pink Sauce Pasta</h3>
+<p>₹249</p>
+<button onclick="openPopup('Pink Sauce Pasta','₹249','pink sauce.jpg', this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Pasta">
+<img src="italian pasta.jpg">
+<h3>Italian Pasta</h3>
+<p>₹120</p>
+<button onclick="openPopup('Italian Pasta','₹120','italian pasta.jpg', this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Fries">
+<img src="PERI PERI FRIES.jpg">
+<h3>PERI PERI Fries</h3>
+<p>₹149</p>
+<button onclick="openPopup('French Fries','₹149','PERI PERI FRIES.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Fries">
+<img src="salted fries.png">
+<h3>Salted Fries</h3>
+<p>₹99</p>
+<button onclick="openPopup('Salted Fries','₹99','salted fries.png',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Fries">
+<img src="cheese.png">
+<h3>Cheese Fries</h3>
+<p>₹199</p>
+<button onclick="openPopup('Cheese Fries','₹199','cheese.png',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card chinese">
+<img src="noodles.webp">
+<h3>Hakka Noodles</h3>
+<p>₹250</p>
+<button onclick="openPopup('Hakka Noodles','₹250','noodles.webp',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card chinese">
+<img src="Chilli-Paneer-2-scaled.jpg">
+<h3>Chilli Paneer</h3>
+<p>₹320</p>
+<button onclick="openPopup('Chilli Paneer','₹320','Chilli-Paneer-2-scaled.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card chinese ">
+<img src="fried rice.png">
+<h3>Fried Rice</h3>
+<p>₹159</p>
+<button onclick="openPopup('Fried Rice','₹159','fried rice.png',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card chinese">
+<img src="manchurian.png">
+<h3>Manchurian</h3>
+<p>₹229</p>
+<button onclick="openPopup('Manchurian','₹229','manchurian.png',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card momos">
+<img src="momos.jpg">
+<h3>Tandoori Momos</h3>
+<p>₹180</p>
+<button onclick="openPopup('Tandoori Momos','₹180','momos.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card momos">
+<img src="fried momos.png">
+<h3>Fried Momos</h3>
+<p>₹149</p>
+<button onclick="openPopup('Fried Momos','₹149','fried momos.png',this)">
+Add to Cart
+</button>
+</div>
+
+
+<div class="food-card momos">
+<img src="steam momos.png">
+<h3>Steam Momos</h3>
+<p>₹119</p>
+<button onclick="openPopup('Steam Momos','₹119','steam momos.png',this)">
+Add to Cart
+</button>
+</div>
+
+
+<div class="food-card momos">
+<img src="Kurkure.png">
+<h3>kurkure Momos</h3>
+<p>₹199</p>
+<button onclick="openPopup('Kukure Momos','₹199','Kurkure.png',this)">
+Add to Cart
+</button>
+</div>
+
+
+<div class="food-card Sandwich">
+<img src="masala cheese.jpeg">
+<h3>Masala Cheese Sandwich</h3>
+<p>₹100</p>
+<button onclick="openPopup('Masala Cheese Sandwich','₹100','masala cheese.jpeg ',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Sandwich">
+<img src="club.jpeg">
+<h3>Club Sandwich </h3>
+<p>₹199</p>
+<button onclick="openPopup('Club Sandwich ','₹199','club.jpeg ',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Sandwich">
+<img src="Chutney-Sandwich.jpg">
+<h3>Cheese Chutney Sandwich </h3>
+<p>₹80</p>
+<button onclick="openPopup('Cheese Chutney Sandwich  ','₹80',' Chutney-Sandwich.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Sandwich">
+<img src="Grilled-Chocolate-Sandwich .jpg">
+<h3>Chocoalate Sandwich </h3>
+<p>₹120</p>
+<button onclick="openPopup('Chocolate Sandwich  ','₹120','Grilled-Chocolate-Sandwich .jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Desserts">
+<img src="chocolate.jpeg">
+<h3>Chocoalate Shake  </h3>
+<p>₹149</p>
+<button onclick="openPopup('Chocolate Shake','₹149','chocolate.jpeg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Desserts">
+<img src="Brownie.jpg">
+<h3>brownie </h3>
+<p>₹210</p>
+<button onclick="openPopup('brownie','₹210','Brownie.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Desserts">
+<img src="choco lava.jpeg">
+<h3>Choco Lava Cake </h3>
+<p>₹149</p>
+<button onclick="openPopup('Choco Lava Cake','₹149','choco lava.jpeg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Desserts">
+<img src="pastrey.jpg">
+<h3>Chocoalate truffel Pastry </h3>
+<p>₹189</p>
+<button onclick="openPopup('Chocoalate truffel Pastry','₹189','pastrey.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+<div class="food-card Desserts">
+<img src="cold coffee.jpg">
+<h3>Cold Coffee</h3>
+<p>₹120</p>
+<button onclick="openPopup('Cold Coffee','₹120','cold coffee.jpg',this)">
+Add to Cart
+</button>
+</div>
+
+</section>
+
+
+
+<script src="script.js"></script>
+
+<div id="popup" class="popup">
+  <div class="popup-content">
+
+    <span class="close-popup" onclick="closePopup()">✖</span>
+
+    <img id="popup-img" src="" alt="Food Item">
+
+    <h3 id="popup-name"></h3>
+    <p id="popup-price"></p>
+
+    <div class="quantity-box">
+      <button onclick="decreaseQty()">−</button>
+      <span id="quantity">1</span>
+      <button onclick="increaseQty()">+</button>
+    </div>
+
+    <button onclick="addItemToCart()" class="add-btn">
+      Add Item to Cart
+    </button>
+
+  </div>
+</div>
+
+<section id="order-confirm-section" class="order-confirm-section">
+
+  <div class="confirm-card">
+
+    <div class="success-icon">✅</div>
+
+    <h1>Order Confirmed!</h1>
+
+    <p class="confirm-text">
+      Thank you for ordering from <strong>Tadka Tales</strong> 🍽️
+    </p>
+
+    <div class="confirm-details">
+      <p><strong>Order ID:</strong> <span id="order-id">#TT1024</span></p>
+      <p><strong>Total Bill:</strong> <span id="confirm-total">₹0</span></p>
+      <p><strong>Estimated Delivery:</strong> 25-30 mins</p>
+      <p><strong>Status:</strong> Preparing Your Food 👨‍🍳</p>
+    </div>
+
+    <div class="confirm-buttons">
+      <button onclick="goHome()" class="home-btn">Back to Home</button>
+      <button onclick="orderMore()" class="more-btn">Order More</button>
+    </div>
+
+  </div>
+
+</section>
+</body>
+</html>
